@@ -1,0 +1,31 @@
+﻿Project Expansion Open Questions
+
+- World generation timing: When is the world generated?
+- Offline encounters: How are NPC interactions and other decisions presented when a player returns?
+- Inventory rules: How is item value determined, and how do players select and configure rules?
+- Monster sieges: Could settlements face siege events, and what would those events involve?
+- Reclaimed buildings: Must a buyer build from scratch, or can they renovate the empty building?
+- Apartment rent: How much does an apartment cost to rent, and how often is rent paid?
+- Apartment storage: How much can a player store in a rental apartment?
+- Apartment tenancy: What happens to the rental agreement and apartment after belongings are lost due to unpaid rent?
+- Basic shop inventory: Which shops sell jewelry, potions, and basic spells, and what does each shop stock?
+- Business premises: Do businesses use purchased housing plots, separate commercial plots, or rented premises?
+- Business pricing: How do players set purchase budgets and sale prices for offline business routines?
+- Automatic assistance: What help can characters provide, and which consumables and quantities can they share?
+- Assistance settings: Is sharing enabled by default, and can players reserve supplies for their own journey?
+- Rescue payment: How is the declared player reward paid, and how is the very high NPC rescue cost calculated?
+- Rescue affordability: What recovery option is available if a stranded player cannot afford NPC rescue and no player comes to help?
+- Starvation: How quickly is food consumed, which debuffs apply, and how long does starvation take to cause death?
+- Land ownership limits: What restrictions prevent a player from buying too much land, and do they apply per settlement or across the server?
+- Construction resources: What resources are consumed when building on purchased land?
+- Character stats: What are the basic stats, their starting values, and their effects?
+- Level progression: What grants character levels, and how much progress is required for each level?
+- Stat point allocation: How many stat points does each level grant, and can players reallocate them?
+- Skill learning costs: What stat requirements and SP costs do skills have, and how much SP do monsters grant?
+- Skill discovery: How do combat, exploration, books, scrolls, and recipes make skills available to learn?
+- Offline macro configuration: How do players define action sequences, conditions, and repetition?
+- Open-world PvP proposal: Consider a Lineage-inspired flagging and karma system. Attacking another player flags the attacker; killing a player who does not resist counts as player killing (PK). Proposed consequences include being hunted and attacked on sight by other players, traders refusing service, and losing some items on death.
+- PvP flagging: What counts as resistance, how long do flags last, and how is karma gained or cleared?
+- Offline PvP: Can offline characters be attacked, and how does automatic retaliation affect resistance and PK status?
+- PK item loss: Which items can be lost on death, and how are they selected?
+- Heroic items: Should the best items come from clearing the hardest dungeons, and can Heroic items also be crafted?
