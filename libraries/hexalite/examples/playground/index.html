@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#10151d" />
+    <meta name="description" content="A hexalite example: generate hex maps, paint terrain, and explore pathfinding." />
+    <title>hexalite — Map playground</title>
+  </head>
+  <body>
+    <header class="app-header">
+      <a class="brand" href="./" aria-label="hexalite playground home">
+        <svg viewBox="0 0 32 36" aria-hidden="true"><path d="M16 2 30 10v16l-14 8L2 26V10Z"/><path d="m9 14 7-4 7 4v8l-7 4-7-4Z"/></svg>
+        hexalite <span class="brand-divider"></span><span class="brand-caption">Map playground</span>
+      </a>
+      <a class="reference-link" href="https://www.redblobgames.com/grids/hexagons/" target="_blank" rel="noreferrer">Hex grid reference <span aria-hidden="true">↗</span></a>
+    </header>
+    <main class="app-main">
+      <aside class="sidebar" aria-label="Map and painting controls">
+        <div class="intro"><span class="eyebrow">A HEXALITE EXAMPLE</span><h1>Make a map.<br />Find your way.</h1><p>Shape a hex world, paint its terrain,<br />and let the path find itself.</p></div>
+        <section class="control-section" aria-labelledby="map-heading">
+          <h2 id="map-heading">Map generator</h2>
+          <div class="shape-picker" role="group" aria-label="Map shape">
+            <button type="button" data-shape="rect" aria-pressed="true"><svg viewBox="0 0 28 24" aria-hidden="true"><rect x="3" y="4" width="22" height="16" rx="2"/></svg>Rect</button>
+            <button type="button" data-shape="diamond" aria-pressed="false"><svg viewBox="0 0 28 24" aria-hidden="true"><path d="m14 2 12 10-12 10L2 12Z"/></svg>Diamond</button>
+            <button type="button" data-shape="round" aria-pressed="false"><svg viewBox="0 0 28 24" aria-hidden="true"><path d="m14 1 10 5.5v11L14 23 4 17.5v-11Z"/></svg>Round</button>
+          </div>
+          <div id="dimension-controls">
+            <label class="range-label" for="map-width">Width <output id="width-value" for="map-width">24</output></label>
+            <input id="map-width" type="range" min="4" max="40" value="24" />
+            <label class="range-label" for="map-height">Height <output id="height-value" for="map-height">16</output></label>
+            <input id="map-height" type="range" min="4" max="32" value="16" />
+          </div>
+          <div id="radius-controls" hidden>
+            <label class="range-label" for="map-radius">Radius <output id="radius-value" for="map-radius">9</output></label>
+            <input id="map-radius" type="range" min="2" max="18" value="9" />
+          </div>
+          <button id="generate" class="button button-primary" type="button"><span aria-hidden="true">⬡</span> Generate map</button>
+          <p class="field-note" id="map-note">Generate to apply dimensions and reset terrain.</p>
+        </section>
+        <section class="control-section" aria-labelledby="brush-heading">
+          <div class="section-heading"><h2 id="brush-heading">Paint & place</h2><span class="small-muted">Click or drag</span></div>
+          <div class="tool-picker" role="group" aria-label="Editing tool">
+            <button type="button" data-tool="block" aria-pressed="true"><span class="tool-icon blocked-icon" aria-hidden="true">▧</span><span>Blocked</span><kbd>B</kbd></button>
+            <button type="button" data-tool="walk" aria-pressed="false"><span class="tool-icon walk-icon" aria-hidden="true">⬡</span><span>Walkable</span><kbd>W</kbd></button>
+            <button type="button" data-tool="start" aria-pressed="false"><span class="tool-icon start-icon" aria-hidden="true">S</span><span>Start</span><kbd>S</kbd></button>
+            <button type="button" data-tool="goal" aria-pressed="false"><span class="tool-icon goal-icon" aria-hidden="true">G</span><span>Goal</span><kbd>G</kbd></button>
+          </div>
+          <div id="brush-controls">
+            <label class="range-label" for="brush-radius">Brush radius <output id="brush-value" for="brush-radius">0 · 1 cell</output></label>
+            <input id="brush-radius" type="range" min="0" max="3" value="0" />
+            <div class="segmented" role="group" aria-label="Brush footprint"><button type="button" data-brush="solid" aria-pressed="true">Solid brush</button><button type="button" data-brush="ring" aria-pressed="false">Ring brush</button></div>
+          </div>
+          <p class="field-note" id="tool-note">Paint obstacles. Start and goal stay walkable.</p>
+          <div class="two-buttons"><button id="undo" class="button button-quiet" type="button" disabled>Undo <kbd>Ctrl Z</kbd></button><button id="clear" class="button button-quiet" type="button">Clear terrain</button></div>
+        </section>
+        <section class="control-section path-controls" aria-labelledby="path-heading">
+          <div class="section-heading"><h2 id="path-heading">Pathfinding</h2><span class="live-label"><i></i> LIVE</span></div>
+          <label class="sr-only" for="algorithm">Search algorithm</label>
+          <select id="algorithm"><option value="astar">A* · hex distance</option><option value="dijkstra">Dijkstra · uniform cost</option><option value="bfs">Breadth-first search</option></select>
+          <label class="check-label"><input id="show-search" type="checkbox" checked /><span>Show discovered cells</span></label>
+          <label class="check-label"><input id="show-coordinates" type="checkbox" /><span>Show coordinates</span></label>
+        </section>
+        <p class="sidebar-footer">Powered by hexalite <span>Vite + TypeScript</span></p>
+      </aside>
+      <section class="workspace" aria-label="Interactive hex map">
+        <div class="workspace-header"><div><h2 id="map-title">Rectangular grid</h2><p id="map-description">384 cells · pointy-top hexes</p></div><button id="load-example" class="button button-outline" type="button">Load obstacles</button></div>
+        <div class="map-stage" id="map-stage">
+          <canvas id="map" tabindex="0" aria-label="Hex map. Use arrow keys to move the brush and Enter to apply the selected tool. Click and drag to paint."></canvas>
+          <div class="stage-caption"><span class="stage-dot"></span><span id="active-tool">Blocked brush</span><span class="caption-divider">/</span><span id="hover-coordinate">Hover a hex</span></div>
+          <div class="view-controls" role="group" aria-label="Map view"><button id="zoom-out" type="button" aria-label="Zoom out">−</button><output id="zoom-value">100%</output><button id="zoom-in" type="button" aria-label="Zoom in">+</button><span></span><button id="fit" type="button">Fit <kbd>F</kbd></button></div>
+          <div class="map-hint" id="map-hint">Drag to paint · Scroll to zoom · Middle-drag to pan</div>
+          <div id="path-status" class="path-status" role="status" aria-live="polite"><span class="status-symbol" aria-hidden="true">✓</span><div><strong id="path-message">Path found</strong><span id="path-detail">Live updates as you paint</span></div><span id="path-length" class="path-length">—</span></div>
+        </div>
+        <div class="workspace-footer"><div class="legend"><span><i class="legend-walk"></i>Walkable</span><span><i class="legend-block"></i>Blocked</span><span><i class="legend-search"></i>Discovered</span><span><i class="legend-path"></i>Path</span></div><div class="map-stats"><span><strong id="walkable-count">0</strong> walkable</span><span><strong id="blocked-count">0</strong> blocked</span></div></div>
+      </section>
+    </main>
+    <script type="module" src="/main.ts"></script>
+  </body>
+</html>
